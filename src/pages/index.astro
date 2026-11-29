@@ -1,61 +1,27 @@
 ---
-import Items from "@/components/items.astro";
-import Navigation from "@/components/navigation.astro";
 import Layout from "@/layouts/layout.astro";
-import { getCollection, getEntries } from "astro:content";
-
-const collection = await getCollection("issues");
-const issues = collection
-  .filter((issue) =>
-    import.meta.env.PROD ? issue.data.status === "published" : true,
-  )
-  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
-
-const allItems = await Promise.all(
-  issues.map(async (issue) => {
-    const items = await getEntries(issue.data.items);
-    return items;
-  }),
-);
-
-const flattenedItems = allItems.flat();
-
-const principals = [
-  "Good design is innovative",
-  "Good design makes a product useful",
-  "Good design is aesthetic",
-  "Good design makes a product understandable",
-  "Good design is unobtrusive",
-  "Good design is honest",
-  "Good design is long-lasting",
-  "Good design is thorough down to the last detail",
-  "Good design is environmentally friendly",
-  "Good design is as little design as possible",
-];
-
-const principal = principals[Math.floor(Math.random() * principals.length)];
 ---
 
 <Layout>
-  <header>
-    <Navigation />
-    <p>“{principal}” - Rams</p>
-  </header>
-  <Items entries={flattenedItems} />
+    <div class="prose">
+        <h2>Spyderco Dragonfly 2</h2>
+        <p>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Assumenda
+            sed id dicta, esse, cumque officiis, tempore praesentium error aut
+            nihil velit hic obcaecati ducimus et ratione neque veritatis itaque
+            incidun
+        </p>
+
+        <h2>snow peak Stacking Mug Set</h2>
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa,
+            animi. Molestias odit molestiae accusantium tempore vero amet
+            explicabo, nulla ipsum repellendus sunt. Dolores deleniti, a
+            explicabo ex at laboriosam optio!
+        </p>
+
+        <h2>Leatherman Arc</h2>
+
+        <h2>klean kanteen 16oz Pint Cup</h2>
+    </div>
 </Layout>
-
-<style>
-  header {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-
-    p {
-      display: none;
-
-      @media (min-width: 40rem) {
-        display: block;
-      }
-    }
-  }
-</style>

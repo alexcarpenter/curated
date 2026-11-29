@@ -4,3 +4,7 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+
+# Keep Vite's optional esbuild peer on a patched, supported release.
+overrides:
+  esbuild: 0.28.2
